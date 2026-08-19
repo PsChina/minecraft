@@ -4,14 +4,34 @@
 
 ## 运行
 
-浏览器不允许 `file://` 直接加载 ES 模块,需要本地服务器:
+### 方式一：使用项目脚本（推荐）
 
 ```sh
-./run.sh          # 或 python3 -m http.server 8000
-# 打开 http://localhost:8000
+chmod +x run.sh
+./run.sh
 ```
 
-首次加载需要联网(Three.js 从 unpkg 加载)。
+然后打开浏览器访问 `http://localhost:8000`。
+
+### 方式二：手动启动本地服务器
+
+如果你安装了 Python 3，可以直接运行：
+
+```sh
+python3 -m http.server 8000
+```
+
+然后打开浏览器访问 `http://localhost:8000`。
+
+### 方式三：使用 Node.js http-server
+
+```sh
+npx http-server -p 8000
+```
+
+然后打开浏览器访问 `http://localhost:8000`。
+
+> **注意：** 由于浏览器的安全限制，ES Module 不能通过 `file://` 协议直接加载，必须使用 HTTP/HTTPS 服务器访问。首次加载需要联网（Three.js 从 unpkg CDN 加载）。
 
 ## 操作
 
